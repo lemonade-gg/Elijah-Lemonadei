@@ -141,8 +141,8 @@ input{-webkit-user-select:text;user-select:text;flex:1;min-width:0;margin-top:6p
         <div class="lbl">Your character</div>
         <div class="seg" data-k="skin"><button data-v="0" class="on">🏀 Classic</button><button data-v="2">👻 Ghost</button><button data-v="1">🪩 Disco Star</button></div>
         <div id="skinhint" class="hint" style="margin-top:4px"></div>
-        <div class="lbl">Party hat</div>
-        <div class="seg" data-k="hat"><button data-v="0" class="on">No hat</button><button data-v="1">🥳 Party Hat</button></div>
+        <div class="lbl">Your hat</div>
+        <div class="powers" data-k="hat"></div>
         <div id="hathint" class="hint" style="margin-top:4px"></div>
         <div class="lbl">Your ball</div>
         <div class="powers" data-k="ball"></div>
@@ -247,23 +247,47 @@ input{-webkit-user-select:text;user-select:text;flex:1;min-width:0;margin-top:6p
 #livetop b{display:block;font-size:22px;font-weight:900;font-style:italic;color:var(--gold)}
 #livetime{font-weight:800;font-size:12px}
 #livepop{display:block;margin-top:2px;font-weight:900;font-size:14px;color:var(--gold)}
-@media (orientation:landscape){#livemsg{top:27%!important;left:25%!important;right:25%!important}}
+#livemsg{top:max(16%,126px)!important}
+@media (orientation:landscape){#livemsg{top:29%!important;left:25%!important;right:25%!important}}
 #live .mini{top:calc(10px + env(safe-area-inset-top))}
 #liveback{left:calc(10px + env(safe-area-inset-left))}#livesnd{right:calc(10px + env(safe-area-inset-right))}
 #livemsg{position:absolute;top:15%;left:14px;right:14px;text-align:center;background:#0c0618e6;border-radius:16px;padding:8px 10px;font-size:25px;font-weight:900;font-style:italic;color:var(--gold);text-shadow:0 3px 0 #000,0 0 18px #ff3fd0;opacity:0}
 #livemsg.show{animation:pop 3s forwards}
-#emotes{position:absolute;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#emotes button{pointer-events:auto;background:#1b2033e0;border:2px solid #fff4;border-radius:14px;padding:6px 0 5px;font-size:24px;font-weight:800;touch-action:manipulation}
+#livedock{position:absolute;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+#emotes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#liveacts{display:flex;align-items:flex-end;justify-content:flex-end;gap:8px}
+#liveacts button{pointer-events:auto;touch-action:manipulation;border:2px solid #fff6;border-radius:16px;font-weight:900}
+#boom{background:#2a1c55ee;padding:11px 14px;font-size:15px}
+#shootbox{flex:1;display:flex;flex-direction:column;gap:4px}
+#lshoot{background:linear-gradient(90deg,#ff7a29,#ff4d6d);padding:11px;font-size:19px}
+#meter{position:relative;height:14px;border-radius:8px;border:2px solid #fff;background:linear-gradient(90deg,#d8354b 0 26%,#ffd23f 26% 39%,#2fd573 39% 61%,#ffd23f 61% 74%,#d8354b 74%)}
+#meter i{position:absolute;top:-5px;bottom:-5px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 6px #000}
+#djsays{align-self:center;background:#0c0618ee;border:2px solid var(--gold);border-radius:20px;padding:6px 16px;font-weight:900;font-size:16px}
+#emotes button.want{border-color:#fff;background:#c2399f;animation:want .45s infinite alternate}
+@keyframes want{to{transform:scale(1.08)}}
+#livegoals{position:absolute;top:calc(68px + env(safe-area-inset-top));left:4px;right:4px;display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+#livegoals button{pointer-events:auto;background:#0c0618dd;border:2px solid #fff3;border-radius:14px;padding:3px 8px;font-size:13px;font-weight:900;white-space:nowrap}
+#livegoals button.done{border-color:var(--gold);background:#4a3a66ee}
+#livemsg.small{font-size:17px}
+#emotes button{pointer-events:auto;line-height:1.15;background:#1b2033e0;border:2px solid #fff4;border-radius:14px;padding:6px 0 5px;font-size:24px;font-weight:800;touch-action:manipulation}
 #emotes small{display:block;font-size:11px}
 #emotes button.on{border-color:var(--gold);background:#4a3a66}
-@media (orientation:landscape){#emotes{grid-template-columns:repeat(8,1fr);max-width:640px}}
+@media (orientation:landscape){#livedock{max-width:640px}#emotes{grid-template-columns:repeat(8,1fr)}#liveacts{position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));width:168px;flex-direction:column;align-items:stretch}#shootbox{flex:none}#djsays{align-self:flex-start}#livegoals{top:calc(50px + env(safe-area-inset-top))}}
 </style>
 <div id="live" hidden>
-  <div id="livetop"><b>🎆 NEW YEAR PARTY</b><span id="livetime"></span><span id="livepop"></span></div>
+  <div id="livetop"><b>🎆 NEW YEAR PARTY</b><span id="livetime"></span></div>
+  <div id="livegoals"></div>
   <button id="liveback" class="mini" aria-label="Leave the event">✕</button>
   <button id="livesnd" class="mini" aria-label="Sound">🔊</button>
   <div id="livemsg"></div>
-  <div id="emotes"></div>
+  <div id="livedock">
+    <div id="djsays" hidden></div>
+    <div id="liveacts">
+      <div id="shootbox" hidden><div id="meter"><i></i></div><button id="lshoot">🏀 SHOOT</button></div>
+      <button id="boom">🎆 Firework</button>
+    </div>
+    <div id="emotes"></div>
+  </div>
 </div>
 <style>
 #cine{position:fixed;inset:0;z-index:30;overflow:hidden;touch-action:none;text-align:center;user-select:none;-webkit-user-select:none}
@@ -325,7 +349,10 @@ const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const stats=saved('ph3d-stats',{g:0,w:0}),gifts=saved('ph3d-party',{hat:false,ball:false}),look=saved('ph3d-look',{hat:0,ball:0});
 const BALLS=[['🏀','Classic','Always yours'],['❄️','Snow','Finish 1 game'],['🥇','Gold','Win 3 games'],['🪩','Disco','For Disco Night guests'],['🎆','Firework','New Year Party: pop 15 balloons']];
 const owns=i=>i===0||(released()&&!![true,stats.g>=1,stats.w>=3,star,gifts.ball][i]);
-const sel={mode:'match',n:2,map:0,who:'solo',pw1:0,pw2:1,side:'vs',vis:'pub',lv:1,len:2,skin:star?1:0,hat:gifts.hat&&look.hat?1:0,ball:owns(look.ball)?look.ball:0};
+const HATS=[['🚫','No hat',''],['🥳','Party Hat','Come to the party'],['👑','Gold Crown','Party: 10 baskets'],['😎','2027 Glasses','Party: 25 stars'],['🎩','Top Hat','Party: DJ Says 8']];
+const ownsHat=i=>i===0||(released()&&!![true,gifts.hat,gifts.crown,gifts.shades,gifts.tophat][i]);
+const hatNum=v=>Math.round(num(v,0,4));
+const sel={mode:'match',n:2,map:0,who:'solo',pw1:0,pw2:1,side:'vs',vis:'pub',lv:1,len:2,skin:star?1:0,hat:ownsHat(look.hat|0)?look.hat|0:0,ball:owns(look.ball)?look.ball:0};
 const DRIBBLE_CD=2;
 const EMOTES=[['🕺','Disco'],['👋','Wave'],['👏','Clap'],['🦘','Jump'],['🌀','Spin'],['🤖','Robot'],['🤸','Flip'],['🐛','Worm']];
 const mySkin=()=>sel.skin===2?2:sel.skin===1&&star?1:0;   // 0 classic, 1 Disco Star, 2 Ghost
@@ -1307,6 +1334,29 @@ function partyHat(){
   mesh(new THREE.SphereGeometry(.07,8,6),flatMat(0x35d6ff),0,.48,0,t);
   return t;
 }
+function makeHat(n,spooky,disco){
+  const top=spooky?1.96:disco?2.38:2.05;
+  if(n===3){   // the 2027 glasses sit over the eyes
+    const g=new THREE.Group();g.position.set(spooky?.4:.25,spooky?1.7:1.86,0);
+    const frame=flatMat(0xff3fd0),lens=flatMat(0x7ff3ff);
+    for(const z of [-.1,.1]){mesh(new THREE.BoxGeometry(.04,.14,.17),frame,0,0,z,g);mesh(new THREE.BoxGeometry(.04,.085,.115),lens,.012,0,z,g)}
+    mesh(new THREE.BoxGeometry(.04,.035,.07),frame,0,.03,0,g);
+    return g;
+  }
+  let g;
+  if(n===2){
+    g=new THREE.Group();const gold=mat(0xffd23f,{emissive:0x6a4a00,side:THREE.DoubleSide});
+    mesh(new THREE.CylinderGeometry(.2,.19,.13,16,1,true),gold,0,.05,0,g);
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;mesh(new THREE.ConeGeometry(.055,.17,8),gold,Math.cos(a)*.18,.19,Math.sin(a)*.18,g);mesh(new THREE.SphereGeometry(.028,6,5),flatMat(i%2?0xff3b52:0x35d6ff),Math.cos(a)*.205,.06,Math.sin(a)*.205,g)}
+  }else if(n===4){
+    g=new THREE.Group();const black=mat(0x1b1430,{emissive:0x0d0620});
+    mesh(new THREE.CylinderGeometry(.31,.31,.035,20),black,0,.01,0,g);
+    mesh(new THREE.CylinderGeometry(.2,.18,.42,18),black,0,.23,0,g);
+    mesh(new THREE.CylinderGeometry(.188,.185,.09,18),flatMat(0xffd23f),0,.09,0,g);
+  }else{g=partyHat();g.rotation.z=-.12}
+  g.position.set(.02,top,0);
+  return g;
+}
 function makePlayer(p,tag,parent=scene){
   const root=new THREE.Group(),body=new THREE.Group();parent.add(root);root.add(body);
   const jersey=mat(p.team?0x2f8cff:0xff7a29),skin=mat([0xf1c6a0,0xc98d62,0x8d5a3b,0xe0ac84,0x6e432c,0xd9a071][(p.k*5+p.team)%6]);
@@ -1351,7 +1401,7 @@ function makePlayer(p,tag,parent=scene){
   for(let i=0;i<7;i++){const r=mesh(hoop,flatMat(0xff3fd0,{transparent:true,depthWrite:false}),0,1.15,0,root);r.visible=false;rings.push(r)}
   const disco=p.sk===1?dressDisco(body,jersey,legs):null;
   if(disco){disco.team=p.team;disco.off=p.k/6}
-  if(p.hat){const hat=partyHat();hat.position.set(.02,spooky?1.96:disco?2.38:2.05,0);hat.rotation.z=-.12;body.add(hat)}
+  if(p.hat)body.add(makeHat(p.hat,spooky,!!disco));
   return{disco,spooky,tilt:spooky?.35:0,glow0:spooky?0x3a4466:0,root,body,legs,arms,jersey,skin:flesh,aura,stars,name,santa,fire,rings,mx:1,mz:0,trail:[],trailOn:false,tt:0,phase:0,px:p.x,pz:p.z,run:0};
 }
 const twoUp=()=>sel.who==='local'&&!sess&&!(V&&V.three);
@@ -1391,7 +1441,7 @@ function turboTrail(m,p,dt,jumped){
 }
 function syncMeshes(){
   const mine=localSlots();
-  const key=(V.three?'T|':'')+V.p.map(p=>p.team+':'+p.pw+':'+(p.sk||0)+':'+(p.hat?1:0)+':'+mine.indexOf(p.slot)).join('|');
+  const key=(V.three?'T|':'')+V.p.map(p=>p.team+':'+p.pw+':'+(p.sk||0)+':'+(p.hat||0)+':'+mine.indexOf(p.slot)).join('|');
   if(key===meshKey)return;
   meshKey=key;
   meshes.forEach(m=>{scene.remove(m.root);m.root.traverse(o=>{
@@ -1929,14 +1979,14 @@ function assignSlots(){
     if(G.p.some(p=>p.slot===q.id))continue;
     const want=q.tm===0?0:1;
     const free=G.p.find(p=>!p.slot&&p.team===want)||G.p.find(p=>!p.slot);
-    if(free){free.slot=q.id;free.seen=null;free.on=free.mg=0;free.pw=pickPower(Math.round(num(q.pw,0,(released()?POWERS.length:OLD_POWERS)-1)));free.sk=q.sk===1||(q.sk===2&&released())?q.sk:0;free.hat=q.hat&&released()?1:0}
+    if(free){free.slot=q.id;free.seen=null;free.on=free.mg=0;free.pw=pickPower(Math.round(num(q.pw,0,(released()?POWERS.length:OLD_POWERS)-1)));free.sk=q.sk===1||(q.sk===2&&released())?q.sk:0;free.hat=released()?hatNum(q.hat):0}
   }
 }
 const r2=v=>Math.round(v*100)/100;
 function pack(){
   const b=G.b;
   return{n:G.n,tr:G.three?[G.three.turn,G.three.multi?1:0,moneyNow()?1:0]:0,mp:G.map,t:r2(G.time),s:G.score,o:G.over,sd:G.sudden?1:0,m:[G.mid,G.msg],fx:G.fx,st:G.over?G.p.map(p=>[p.pts,p.dk,p.stl,p.blk]):0,b:[r2(b.x),r2(b.y),r2(b.z),b.h,b.fire?1:0],
-    p:G.p.map(p=>[r2(p.x),r2(p.z),r2(p.y),r2(p.f),Math.round(p.meter),r2(p.on),r2(p.frz),r2(p.charge),p.swipe>0?1:0,p.pw,p.slot,p.hand,r2(p.stun),r2(p.spin),p.dunk?p.dunk.style:-1,p.dunk?r2(p.dunk.t):0,p.streak,r2(Math.max(0,p.dcd)),r2(p.mg||0),p.sk||0,p.emt>0?p.em:0,p.pts,p.shots||0,p.gone?1:0,p.hat?1:0])};
+    p:G.p.map(p=>[r2(p.x),r2(p.z),r2(p.y),r2(p.f),Math.round(p.meter),r2(p.on),r2(p.frz),r2(p.charge),p.swipe>0?1:0,p.pw,p.slot,p.hand,r2(p.stun),r2(p.spin),p.dunk?p.dunk.style:-1,p.dunk?r2(p.dunk.t):0,p.streak,r2(Math.max(0,p.dcd)),r2(p.mg||0),p.sk||0,p.emt>0?p.em:0,p.pts,p.shots||0,p.gone?1:0,p.hat|0])};
 }
 function receive(s,dt){
   if(!s||![1,2,3].includes(s.n)||!Array.isArray(s.p)||!Array.isArray(s.b)||!Array.isArray(s.s)||!Array.isArray(s.m))return false;
@@ -1957,7 +2007,7 @@ function receive(s,dt){
     p.hand=a[11]<0?-1:1;p.stun=num(a[12],0,3);p.spin=num(a[13],-7,7);
     const style=Math.round(num(a[14],-1,DUNKS.length-1));p.dunk=a.length>14&&style>=0?{style,t:num(a[15],0,1.5)}:null;p.streak=num(a[16],0,99);p.dcd=num(a[17],0,DRIBBLE_CD);p.mg=num(a[18],0,3);p.sk=Math.round(num(a[19],0,2));p.em=Math.round(num(a[20],0,8));p.emt=p.em?1:0;
     const st=Array.isArray(s.st)&&Array.isArray(s.st[i])?s.st[i]:[];
-    p.pts=tr?num(a[21],0,999):num(st[0],0,999);p.shots=num(a[22],0,15);p.gone=!!a[23];p.hat=a[24]?1:0;p.dk=num(st[1],0,999);p.stl=num(st[2],0,999);p.blk=num(st[3],0,999);
+    p.pts=tr?num(a[21],0,999):num(st[0],0,999);p.shots=num(a[22],0,15);p.gone=!!a[23];p.hat=hatNum(a[24]);p.dk=num(st[1],0,999);p.stl=num(st[2],0,999);p.blk=num(st[3],0,999);
   });
   const b=V.b;
   b.x+=(num(s.b[0],-14,14)-b.x)*k;b.y+=(num(s.b[1],0,15)-b.y)*k;b.z+=(num(s.b[2],-9,9)-b.z)*k;
@@ -2085,7 +2135,7 @@ function choices(key,list){
   const box=document.querySelector(`[data-k="${key}"]`);
   list.forEach((c,i)=>{const b=document.createElement('button');b.dataset.v=i;b.innerHTML=`${c[0]} ${c[1]}<small>${c[2]}</small>`;box.appendChild(b)});
 }
-choices('pw1',POWERS);choices('pw2',POWERS);choices('ball',BALLS);choices('map',MAPS.map(m=>[m.icon,m.name,m.desc]));
+choices('pw1',POWERS);choices('pw2',POWERS);choices('ball',BALLS);choices('hat',HATS);choices('map',MAPS.map(m=>[m.icon,m.name,m.desc]));
 document.querySelectorAll('[data-k]').forEach(g=>g.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const k=g.dataset.k,v=b.dataset.v;
@@ -2097,7 +2147,7 @@ document.querySelectorAll('[data-k]').forEach(g=>g.addEventListener('click',e=>{
 }));
 function sound(){if(!audio){try{audio=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audio&&audio.resume)audio.resume()}
 function startHost(){
-  if(sel.mode==='three')newThree(sess.guests().slice(0,MAXT-1).map(q=>({slot:q.id,sk:q.sk===1||q.sk===2?q.sk:0,hat:q.hat?1:0})));
+  if(sel.mode==='three')newThree(sess.guests().slice(0,MAXT-1).map(q=>({slot:q.id,sk:q.sk===1||q.sk===2?q.sk:0,hat:hatNum(q.hat)})));
   else{newGame(sel.n,{0:'p1'},{0:sel.pw1},sel.map);G.p[0].hat=sel.hat}
   V=G;assignSlots();enterMatch();
 }
@@ -2177,7 +2227,7 @@ function paintLocks(){
   lockNew();
   const shut=!released(),opens='🔒 Opens '+timeText(EVENT_START);
   if(!star&&sel.skin===1)sel.skin=0;
-  if(!gifts.hat)sel.hat=0;
+  if(!ownsHat(sel.hat))sel.hat=0;
   if(!owns(sel.ball))sel.ball=0;
   const three=document.querySelector('[data-k="mode"] [data-v="three"]');
   three.disabled=shut;three.textContent=(shut?'🔒':'🎯')+' 3-Point Shootout';
@@ -2187,8 +2237,8 @@ function paintLocks(){
   ghost.disabled=shut;ghost.textContent=(shut?'🔒':'👻')+' Ghost';
   document.querySelector('[data-k="skin"] [data-v="1"]').disabled=!star;
   $('skinhint').textContent=shut?'Ghost unlocks at '+timeText(EVENT_START)+'.':star?'👻 Ghost is free. You were at Disco Night, so Disco Star is yours too.':'👻 Ghost is free for everyone. 🔒 Disco Star was only for Disco Night.';
-  document.querySelector('[data-k="hat"] [data-v="1"]').disabled=shut||!gifts.hat;
-  $('hathint').textContent=shut?opens+'.':gifts.hat?'Yours from the New Year Party.':'🔒 Come to the New Year Party to get it.';
+  document.querySelectorAll('[data-k="hat"] button').forEach((b,i)=>{b.disabled=!ownsHat(i);b.querySelector('small').textContent=!i?'Just you':ownsHat(i)?'Unlocked':shut?opens:'🔒 '+HATS[i][2]});
+  $('hathint').textContent=shut?'Hats unlock at '+timeText(EVENT_START)+'.':'Win hats at the New Year Party.';
   document.querySelectorAll('[data-k="ball"] button').forEach((b,i)=>{b.disabled=!owns(i);b.querySelector('small').textContent=owns(i)?'Unlocked':shut?opens:'🔒 '+BALLS[i][2]});
   $('mystats').textContent=`📊 Games: ${stats.g} · Wins: ${stats.w} · Best shootout: ${best3}`;
 }
@@ -2198,12 +2248,12 @@ function paintEvent(){
   if(ph==='before'){
     $('evtitle').textContent='🎆 NEW YEAR UPDATE';
     text.textContent=`Everything new unlocks at ${timeText(EVENT_START)} · ${leftText(EVENT_START-clockNow())}`;
-    $('evmore').innerHTML='New courts, 👻 Ghost, 3-Point Shootout, new balls and the <b>New Year Party</b>';
+    $('evmore').innerHTML='New courts, 👻 Ghost, 3-Point Shootout, new balls and the <b>New Year Party</b> with party games';
     join.disabled=true;join.textContent='🔒 Opens '+timeText(EVENT_START);
   }else if(ph==='live'){
     $('evtitle').textContent='🎆 NEW YEAR PARTY';
     text.textContent="It's on now, until Sunday night!";
-    $('evmore').innerHTML='Watch the ball drop and win the 🥳 <b>Party Hat</b> + 🎆 <b>Firework Ball</b>';
+    $('evmore').innerHTML='Ball drop · 🏀 hoop · ⭐ stars · 💃 DJ Says · 🎆 fireworks<br>Win <b>🥳 👑 😎 🎩</b> and the <b>Firework Ball</b>';
     join.disabled=!renderer;join.textContent='🥳 JOIN THE PARTY';
   }
   $('evpreview').hidden=!(ph==='before'&&window.claude);   // only the maker's copy inside Claude can peek early
@@ -2341,6 +2391,7 @@ function buildStage(){
     for(let k=0;k<12;k++)mesh(bit,m,0,0,0,g);
     pops.push({g,m,life:0});
   }
+  buildHoop(sc);
   return{scene:sc,cam,tiles,strips,decks,dj,cv,screen,cones,ball,dots,beams,glowA,glowB,fans,sticks,spots,paper,sky,rain,drop,halo,balloons,pops,popNext:0,o,c:new THREE.Color(),drawn:0};
 }
 function burstStage(){
@@ -2404,10 +2455,158 @@ function stageShow(dt,now,beat,part,title,count,fall){
   if(now-S.drawn>90){S.drawn=now;drawScreen(beat,title,count)}
 }
 
+/* party games: shoot hoops, catch stars, copy the DJ, fireworks */
+const HOOP={x:-5.2,z:-2.4},RIM={x:-5.2,y:3.05,z:-1.85},SPOT={x:-4.2,z:.7,r:1.7};
+const PRIZES=[
+  {key:'hoop',icon:'🏀',need:10,hat:2,gift:'crown',prize:'👑',name:'Gold Crown',how:'Stand in the gold ring by the hoop, then tap SHOOT.'},
+  {key:'stars',icon:'⭐',need:25,hat:3,gift:'shades',prize:'😎',name:'2027 Glasses',how:'Walk into the falling stars.'},
+  {key:'dj',icon:'💃',need:8,hat:4,gift:'tophat',prize:'🎩',name:'Top Hat',how:'Tap the dance the DJ asks for.'}
+];
+function buildHoop(sc){
+  const add=(geo,m,x,y,z)=>mesh(geo,m,x,y,z,sc),steel=mat(0xb8bfe0);
+  add(new THREE.CylinderGeometry(.1,.12,3.3,10),steel,HOOP.x,1.65,HOOP.z-.14);
+  add(new THREE.BoxGeometry(1.8,1.15,.1),mat(0xffffff,{emissive:0x555566}),HOOP.x,3.45,HOOP.z);
+  for(const [w,h,x,y] of [[.74,.07,0,3.5],[.74,.07,0,3.05],[.07,.52,-.37,3.28],[.07,.52,.37,3.28]])add(new THREE.BoxGeometry(w,h,.04),flatMat(0xff5a1f),HOOP.x+x,y,HOOP.z+.07);
+  add(new THREE.TorusGeometry(.44,.05,8,24),flatMat(0xff5a1f),RIM.x,RIM.y,RIM.z).rotation.x=Math.PI/2;
+  add(new THREE.CylinderGeometry(.43,.26,.6,12,3,true),flatMat(0xffffff,{wireframe:true,transparent:true,opacity:.75}),RIM.x,RIM.y-.32,RIM.z);
+  add(new THREE.RingGeometry(1.05,1.3,36),flatMat(0xffd23f,{transparent:true,opacity:.9}),SPOT.x,.04,SPOT.z).rotation.x=-Math.PI/2;
+  const sign=label('HOOP','#ffd23f');sign.position.set(HOOP.x,4.6,HOOP.z);sc.add(sign);
+}
+// stars, basketballs and fireworks are made once and reused
+function partyGear(){
+  if(stage.gear)return stage.gear;
+  const sc=stage.scene,shape=new THREE.Shape();
+  for(let i=0;i<10;i++){const a=i*Math.PI/5+Math.PI/2,r=i%2?.22:.5;shape[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}
+  const flatStar=new THREE.ShapeGeometry(shape),round=new THREE.SphereGeometry(.26,14,10);
+  const stars=[0,1,2].map(()=>{const q=mesh(flatStar,flatMat(0xffe14d,{side:THREE.DoubleSide}),0,0,0,sc);q.visible=false;return{q,live:false,t:0,x:0,z:0}});
+  const balls=[0,1,2].map(()=>{const q=mesh(round,mat(0xff7a29,{emissive:0x5a2400}),0,0,0,sc);q.visible=false;return{q,on:false,t:0}});
+  const works=Array.from({length:10},()=>{
+    const pos=new Float32Array(210),geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const q=new THREE.Points(geo,new THREE.PointsMaterial({size:.32,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+    q.visible=false;q.frustumCulled=false;sc.add(q);
+    return{q,pos,vel:new Float32Array(210),on:false,t:0,x:0,y:0,z:0,bang:false};
+  });
+  return stage.gear={stars,balls,works};
+}
+function partyStart(){
+  const d=disco,g=partyGear();
+  for(const o of [...g.stars,...g.balls,...g.works]){o.live=o.on=false;o.q.visible=false}
+  Object.assign(d,{n:{hoop:0,stars:0,dj:0},starIn:1.5,shotWait:0,boomWait:0,fw:0,meter:0,dj:null,near:false});
+  if(!d.preview)for(const P of PRIZES)d.n[P.key]=gifts[P.key]|0;
+  $('shootbox').hidden=true;$('djsays').hidden=true;$('boom').disabled=false;
+}
+function launch(x,z){
+  const w=stage.gear.works.find(w=>!w.on);if(!w)return;
+  Object.assign(w,{on:true,t:0,bang:false,x:clamp(x+rnd(-1.8,1.8),-8,8),y:rnd(4.8,6.4),z:z-3.5});
+  w.q.material.color.setHex(PARTY[Math.random()*5|0]);
+  for(let i=0;i<70;i++){const a=rnd(0,6.28),u=rnd(-1,1),s=Math.sqrt(1-u*u),v=rnd(2,3.4);w.vel[i*3]=Math.cos(a)*s*v;w.vel[i*3+1]=u*v;w.vel[i*3+2]=Math.sin(a)*s*v}
+  beep(320,.3,'triangle',.07,1300);
+}
+// wear a new hat straight away
+function wear(h){
+  const me=disco.me;sel.hat=look.hat=h;keep('ph3d-look',look);
+  dropBody(me.m);me.hat=h||1;me.m=stageBody(me,['YOU','#ffe44d']);
+}
+function partyPoint(key){
+  const d=disco,P=PRIZES.find(p=>p.key===key),n=++d.n[key];
+  beep(key==='stars'?1200:880,.1,'triangle',.09,1700);
+  if(!d.preview){
+    gifts[key]=n;
+    if(n>=P.need&&!gifts[P.gift]){gifts[P.gift]=true;wear(P.hat);announce(`${P.prize} You won the ${P.name}!`,true);burstStage();sfx.cheer(.35)}
+    keep('ph3d-party',gifts);
+  }else if(n===P.need)announce(`That wins the ${P.prize} at the real party!`,true);
+  paintPops();
+}
+function partyShoot(){
+  const d=disco;if(!d||!d.near||d.shotWait>0)return;
+  const b=stage.gear.balls.find(b=>!b.on);if(!b)return;
+  const off=Math.abs(d.meter-.5),make=Math.random()<(off<.11?1:off<.24?.55:.1);
+  Object.assign(b,{on:true,t:0,make,hit:false,fx:d.me.x,fz:d.me.z,side:rnd(-1,1)});
+  if(d.me.e)setEmote(0);
+  d.shotWait=.65;d.me.f=Math.atan2(RIM.z-d.me.z,RIM.x-d.me.x);
+  beep(300,.12,'sine',.1,600);
+}
+function partyStep(now,dt,t){
+  const d=disco,me=d.me,g=stage.gear;
+  // the hoop
+  d.near=!d.over&&hyp(me.x-SPOT.x,me.z-SPOT.z)<SPOT.r;
+  if($('shootbox').hidden===d.near)$('shootbox').hidden=!d.near;
+  d.meter=Math.abs((now/700)%2-1);
+  if(d.near)$('meter').firstChild.style.left=d.meter*100+'%';
+  d.shotWait-=dt;
+  if(d.shotWait>0)me.m.arms.forEach(a=>a.rotation.set(0,0,2.85));
+  for(const b of g.balls){
+    b.q.visible=b.on;if(!b.on)continue;
+    b.t+=dt;
+    const T=.75;
+    if(b.t<T){const k=b.t/T;b.q.position.set(b.fx+(RIM.x-b.fx)*k,2.2+(RIM.y+.15-2.2)*k+Math.sin(k*Math.PI)*1.8,b.fz+(RIM.z-b.fz)*k)}
+    else{
+      const u=b.t-T;
+      if(!b.hit){b.hit=true;if(b.make){noise(.28,.35,3200,'highpass');announce('SWISH!',true);partyPoint('hoop')}else beep(210,.22,'square',.09,150)}
+      if(b.make)b.q.position.set(RIM.x,RIM.y-u*5,RIM.z);
+      else b.q.position.set(RIM.x+b.side*u*3.5,RIM.y+u*3-u*u*11,RIM.z+u*3);
+      if(b.q.position.y<.3)b.on=false;
+    }
+  }
+  // falling stars, each one lands a few steps away from you
+  d.starIn-=dt;
+  if(d.starIn<=0&&!d.over){
+    const s=g.stars.find(s=>!s.live),a=rnd(0,6.28),r=rnd(1.8,3.6);
+    if(s)Object.assign(s,{live:true,t:0,x:clamp(me.x+Math.cos(a)*r,-7.8,7.8),z:clamp(me.z+Math.sin(a)*r*.8,-3.2,7.2)});
+    d.starIn=1.2;
+  }
+  for(const s of g.stars){
+    if(s.live){s.t+=dt;if(s.t>6.5)s.live=false}
+    const y=s.t<1.5?8-s.t/1.5*7:1+Math.sin(s.t*6)*.1;
+    if(s.live&&y<2.6&&hyp(s.x-me.x,s.z-me.z)<.95){s.live=false;partyPoint('stars')}
+    s.q.visible=s.live&&(s.t<5||(s.t*8|0)%2===0);
+    s.q.position.set(s.x,y,s.z);s.q.rotation.y+=dt*3;
+  }
+  // DJ Says: a new dance every 12 seconds, the same one for everyone
+  const round=Math.floor(t/12),open=!d.over&&t-round*12<6,want=1+(round*5+3)%8;
+  if(open&&(!d.dj||d.dj.round!==round)){
+    d.dj={round,want,done:false};
+    $('djsays').textContent=`🎧 DJ SAYS: ${EMOTES[want-1][0]} ${EMOTES[want-1][1].toUpperCase()}!`;
+    beep(660,.1,'square',.06,990);
+  }
+  const asking=open&&d.dj&&!d.dj.done;
+  if($('djsays').hidden===asking)$('djsays').hidden=!asking;
+  $('emotes').childNodes.forEach((b,i)=>b.classList.toggle('want',!!asking&&i+1===d.dj.want));
+  if(!open)d.dj=null;
+  // fireworks
+  d.boomWait-=dt;
+  for(const w of g.works){
+    w.q.visible=w.on;if(!w.on)continue;
+    w.t+=dt;
+    const up=w.t<.55,u=w.t-.55;
+    if(!up&&!w.bang){w.bang=true;noise(.35,.28,900,'lowpass')}
+    for(let i=0;i<70;i++){
+      const j=i*3;
+      if(up){w.pos[j]=w.x;w.pos[j+1]=1.5+(w.y-1.5)*(w.t/.55)-i*.012;w.pos[j+2]=w.z}
+      else{const slow=(1-Math.exp(-u*2.2))/2.2*1.6;w.pos[j]=w.x+w.vel[j]*slow;w.pos[j+1]=w.y+w.vel[j+1]*slow-u*u*.7;w.pos[j+2]=w.z+w.vel[j+2]*slow}
+    }
+    w.q.geometry.attributes.position.needsUpdate=true;
+    w.q.material.opacity=up?1:Math.max(0,1-u/1.5);
+    if(u>1.5)w.on=false;
+  }
+}
+$('lshoot').addEventListener('pointerdown',partyShoot);
+$('boom').onclick=()=>{
+  const d=disco;if(!d||d.boomWait>0)return;
+  d.boomWait=1;d.fw++;launch(d.me.x,d.me.z);
+};
+$('livegoals').onclick=e=>{
+  const b=e.target.closest('button'),d=disco;if(!b||!d)return;
+  if(b.dataset.k==='pop'){announce(gifts.ball&&!d.preview?'🎆 The Firework Ball is yours!':`🎈 Walk into ${POPS} balloons to win the 🎆 ball.`,true);return}
+  const P=PRIZES.find(p=>p.key===b.dataset.k);
+  if(gifts[P.gift]&&!d.preview){const off=sel.hat===P.hat;wear(off?1:P.hat);announce(off?'🥳 Party Hat on':`${P.prize} ${P.name} on`,true)}
+  else announce(`${P.how} Win the ${P.prize}`,true);
+};
+
 /* dancers */
 const hashOf=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 function stageBody(q,tag){
-  const h=hashOf(q.id),m=makePlayer({k:h%6,team:h%2,pw:0,sk:q.sk,hat:1,x:q.x,z:q.z},tag,stage.scene);
+  const h=hashOf(q.id),m=makePlayer({k:h%6,team:h%2,pw:0,sk:q.sk,hat:q.hat||1,x:q.x,z:q.z},tag,stage.scene);
   if(m.disco){m.disco.team=null;m.disco.off=(h%100)/100}else m.jersey.color.setHSL((h%100)/100,.85,.55);
   m.root.scale.setScalar(1.3);m.body.rotation.order='YXZ';m.aura.visible=m.santa.visible=m.fire.visible=false;
   return m;
@@ -2439,11 +2638,13 @@ function syncMates(list,t){
   const seen=new Set();
   for(const a of list.slice(0,24)){
     if(!Array.isArray(a))continue;
-    const id=String(a[0]),x=num(a[1],-8.5,8.5),z=num(a[2],-3.8,8),f=num(a[3],-7,7),e=Math.round(num(a[4],0,8)),sk=Math.round(num(a[5],0,2));
+    const id=String(a[0]),x=num(a[1],-8.5,8.5),z=num(a[2],-3.8,8),f=num(a[3],-7,7),e=Math.round(num(a[4],0,8)),sk=Math.round(num(a[5],0,2)),hat=a[6]===undefined?1:hatNum(a[6]),fw=Math.round(num(a[7],0,1e9));
     seen.add(id);
     let q=disco.mates.get(id);
-    if(!q){q={id,x,z,f,e,sk,vx:x,vz:z,et:t};q.m=stageBody(q,null);disco.mates.set(id,q)}
-    if(q.sk!==sk){dropBody(q.m);q.sk=sk;q.m=stageBody(q,null)}
+    if(!q){q={id,x,z,f,e,sk,hat,fw,vx:x,vz:z,et:t};q.m=stageBody(q,null);disco.mates.set(id,q)}
+    if(q.sk!==sk||q.hat!==hat){dropBody(q.m);q.sk=sk;q.hat=hat;q.m=stageBody(q,null)}
+    if(fw>q.fw)launch(x,z);
+    q.fw=fw;
     if(q.e!==e)q.et=t;
     Object.assign(q,{x,z,f,e});
   }
@@ -2454,14 +2655,16 @@ function syncMates(list,t){
 let wake=null;
 async function keepAwake(){try{wake=await navigator.wakeLock.request('screen');if(!disco)wake.release()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(disco&&!document.hidden)keepAwake()});
-function announce(text){
-  const m=$('livemsg');m.textContent=text;m.classList.remove('show');void m.offsetWidth;m.classList.add('show');
+function announce(text,small){
+  const m=$('livemsg');m.textContent=text;m.classList.toggle('small',!!small);m.classList.remove('show');void m.offsetWidth;m.classList.add('show');
 }
 function setEmote(e){
   if(!disco)return;const me=disco.me;
-  me.e=me.e===e?0:e;me.et=null;
+  const asked=!!disco.dj&&disco.dj.want===e&&!disco.dj.done;
+  me.e=me.e===e&&!asked?0:e;me.et=null;
   if(me.e)me.f=Math.PI/2;   // turn to the camera
   $('emotes').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i+1===me.e));
+  if(asked){disco.dj.done=true;partyPoint('dj')}
 }
 function joinStage(preview){
   if(!renderer||disco||(!preview&&eventPhase()!=='live'))return;
@@ -2473,23 +2676,25 @@ function joinStage(preview){
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   // play even with the iPhone silent switch on
   playing=false;G=null;
   disco={preview,mates:new Map(),net:null,connecting:false,retry:0,sent:0,slot:-1,next:0,bus:null,fade:1,t0:performance.now(),tx:0,tz:2,over:0,part:'',count:0,hud:'',wave:null,pops:preview?0:gifts.pops|0};
-  const me=disco.me={id:'me'+Math.random(),x:rnd(-2.5,2.5),z:rnd(1,3.5),f:Math.PI/2,e:0,et:null,sk:mySkin()};
+  const me=disco.me={id:'me'+Math.random(),x:rnd(-2.5,2.5),z:rnd(1,3.5),f:Math.PI/2,e:0,et:null,sk:mySkin(),hat:sel.hat||1};
   me.m=stageBody(me,['YOU','#ffe44d']);
   $('menu').hidden=true;$('hud').hidden=true;$('over').hidden=true;$('live').hidden=false;showPads(false);
   $('emotes').querySelectorAll('button').forEach(b=>b.classList.remove('on'));
   $('livemsg').textContent='';
+  partyStart();
   if(preview)announce('Preview · only you can see this');else giveHat();
   paintPops();fitCamera();keepAwake();
 }
 function giveHat(){
   const fresh=!gifts.hat;gifts.hat=true;keep('ph3d-party',gifts);
-  if(fresh){sel.hat=look.hat=1;keep('ph3d-look',look)}
+  if(fresh&&!sel.hat){sel.hat=look.hat=1;keep('ph3d-look',look)}
   announce(fresh?'🥳 You got the Party Hat!':'🎆 Happy New Year!');
   burstStage();sfx.cheer(.3);
 }
 function paintPops(){
   const d=disco;
-  $('livepop').textContent=gifts.ball&&!d.preview?`🎈 ${d.pops} popped · Firework Ball is yours`:`🎈 ${Math.min(d.pops,POPS)} of ${POPS} · pop them for the 🎆 ball`;
+  const rows=[{key:'pop',icon:'🎈',n:d.pops,need:POPS,prize:'🎆',done:gifts.ball}].concat(PRIZES.map(p=>({key:p.key,icon:p.icon,n:d.n[p.key],need:p.need,prize:p.prize,done:gifts[p.gift]})));
+  $('livegoals').innerHTML=rows.map(r=>{const done=r.done&&!d.preview;return`<button data-k="${r.key}" class="${done?'done':''}">${r.icon} ${done?'✅':Math.min(r.n,r.need)+'/'+r.need} ${r.prize}</button>`}).join('');
 }
 function placeBalloon(q){q.x=rnd(-8,8);q.z=rnd(-2.5,7);q.t.position.set(q.x,0,q.z)}
 function popBalloons(dt,now){
@@ -2514,7 +2719,7 @@ function leaveStage(){
   disco=null;joy=null;$('joy').hidden=true;
   if(wake){wake.release().catch(()=>{});wake=null}
   for(const k in discoKeys)delete discoKeys[k];
-  $('live').hidden=true;$('menu').hidden=false;$('menu').scrollTop=0;$('livepop').textContent='';
+  $('live').hidden=true;$('menu').hidden=false;$('menu').scrollTop=0;$('livegoals').innerHTML='';$('shootbox').hidden=$('djsays').hidden=true;
   paintMenu();fitCamera();
 }
 function connectStage(now){
@@ -2549,7 +2754,7 @@ function liveFrame(now,dt){
   if(walk){
     if(l>1){mx/=l;mz/=l}
     me.x=clamp(me.x+mx*4.5*dt,-8.5,8.5);me.z=clamp(me.z+mz*4.5*dt,-3.8,8);me.f=Math.atan2(mz,mx);
-    if(me.e)setEmote(me.e);
+    if(me.e)setEmote(0);
   }
   if(me.et===null)me.et=t;
   me.m.root.position.set(me.x,0,me.z);emotePose(me.m,me.f,me.e,t-me.et,beat,walk);discoTick(me.m,now);
@@ -2558,8 +2763,9 @@ function liveFrame(now,dt){
     q.m.root.position.set(q.vx,0,q.vz);emotePose(q.m,q.f,q.e,t-q.et,beat,hyp(dx,dz)>.12);discoTick(q.m,now);
   }
   connectStage(now);
-  if(d.net&&now-d.sent>110){d.sent=now;d.net.send([r2(me.x),r2(me.z),r2(me.f),me.e,me.sk]);syncMates(d.net.peers(),t)}
+  if(d.net&&now-d.sent>110){d.sent=now;d.net.send([r2(me.x),r2(me.z),r2(me.f),me.e,me.sk,me.hat,d.fw]);syncMates(d.net.peers(),t)}
   popBalloons(dt,now);
+  partyStep(now,dt,t);
   stageShow(dt,now,beat,part,'♪ '+song.name,count,fall);
   const hudText=[d.preview?'Preview':d.over?'The party is over':count?'Ball drop!':'Ball drop in '+leftText(toGo*1000),'♪ '+song.name,d.preview?'':d.net?`${d.mates.size+1} here`:'Finding the others…'].filter(Boolean).join(' · ');
   if(hudText!==d.hud){d.hud=hudText;$('livetime').textContent=hudText}
@@ -2592,6 +2798,8 @@ function discoKey(e,down){
   if(k){e.preventDefault();discoKeys[k]=down;return}
   const n=/^Digit([1-8])$/.exec(e.code);
   if(n&&down&&!e.repeat)setEmote(+n[1]);
+  if(e.code==='Space'&&down&&!e.repeat){e.preventDefault();partyShoot()}
+  if(e.code==='KeyF'&&down&&!e.repeat)$('boom').onclick();
 }
 addEventListener('keydown',e=>discoKey(e,true));
 addEventListener('keyup',e=>discoKey(e,false));
@@ -2657,7 +2865,7 @@ const CHAPTERS=[
     cam(t){const p=V.p[0];cineLook(-1.75+t*.1,5.2,innerHeight>innerWidth?16:13,p.x*.55+5,p.z*.5)}},
   {dur:4,title:'NEW YEAR UPDATE',text:'New Year City court · new balls · online shootout',
     init(){sel.ball=4;cineMatch(8,3);G.p.forEach(p=>p.hat=1)},run(t,dt){step(dt)},cam(t,dt){cineFollow(dt,-.9+t*.3,7.5,17)}},
-  {dur:4.5,title:'NEW YEAR PARTY',text:'Jan 1 to Jan 3 · ball drop · Party Hat · Firework Ball',stage:true,
+  {dur:4.5,title:'NEW YEAR PARTY',text:'Jan 1 to Jan 3 · ball drop · party games · new prizes',stage:true,
     init(){
       if(!stage)stage=buildStage();
       cine.crowd=STILL_SHOW.map(([x,z,e,sk],i)=>{const q={id:'movie'+i*7,x,z,e,sk};q.m=stageBody(q,null);q.m.root.position.set(x,0,z);return q});
